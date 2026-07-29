@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Портфолио · Мои проекты</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+
+  /* ---------- ТОКЕНЫ (переменные) ---------- */
+  /* Храним все цвета и шрифты в одном месте.
+     Если захочешь поменять палитру всего сайта — меняешь значения тут,
+     а не ищешь их по всему файлу. Это называется "система токенов". */
+  :root {
+    --bg: #14151a;
+    --surface: #1e2027;
+    --paper: #f5f1e8;
+    --accent: #ff6b4a;
+    --accent-soft: #7fe7c4;
+    --text: #edebe3;
+    --text-dim: #9a9a9c;
+    --border: #33353d;
+
+    --font-display: "Space Grotesk", sans-serif;
+    --font-body: "Inter", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- ШАПКА ---------- */
+  header.site {
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    color: var(--accent-soft);
+  }
+
+  .nav-link {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    text-decoration: none;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 999px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .nav-link:hover,
+  .nav-link:focus-visible {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* ---------- ГЕРОЙ-БЛОК ---------- */
+  .hero {
+    padding: 96px 0 72px;
+  }
+
+  .hero .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 18px;
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(34px, 6vw, 58px);
+    line-height: 1.08;
+    max-width: 780px;
+  }
+
+  .hero p {
+    margin-top: 22px;
+    max-width: 560px;
+    color: var(--text-dim);
+    font-size: 17px;
+  }
+
+  .hero .cta {
+    display: inline-block;
+    margin-top: 32px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--bg);
+    background: var(--accent-soft);
+    padding: 12px 22px;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+  }
+
+  .hero .cta:hover,
+  .hero .cta:focus-visible {
+    transform: translateY(-2px);
+  }
+
+  /* ---------- СЕТКА ПРОЕКТОВ ---------- */
+  .projects { padding: 40px 0 100px; }
+
+  .section-title {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 28px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  /* Карточка стилизована под товарный чек: сверху — номер и категория,
+     затем пунктирная линия "отрыва", как на кассовой ленте. */
+  .card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transform: translateY(14px);
+    animation: rise 0.5s ease forwards;
+  }
+
+  .card:nth-child(1) { animation-delay: 0.05s; }
+  .card:nth-child(2) { animation-delay: 0.12s; }
+  .card:nth-child(3) { animation-delay: 0.19s; }
+  .card:nth-child(4) { animation-delay: 0.26s; }
+  .card:nth-child(5) { animation-delay: 0.33s; }
+
+  @keyframes rise {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+
+  .card-index { color: var(--text-dim); }
+
+  .card-tag {
+    color: var(--bg);
+    background: var(--accent-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* Пунктирная линия-"отрыв" с двумя вырезами по краям — как у чека */
+  .tear {
+    position: relative;
+    height: 1px;
+    margin: 20px -26px 20px;
+    border-top: 2px dashed var(--border);
+  }
+
+  .tear::before,
+  .tear::after {
+    content: "";
+    position: absolute;
+    top: -9px;
+    width: 18px;
+    height: 18px;
+    background: var(--bg);
+    border-radius: 50%;
+  }
+
+  .tear::before { left: -9px; }
+  .tear::after { right: -9px; }
+
+  .card h3 {
+    font-family: var(--font-display);
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+
+  .card p {
+    color: var(--text-dim);
+    font-size: 15px;
+    flex-grow: 1;
+  }
+
+  .card-link {
+    margin-top: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    text-decoration: none;
+    color: var(--accent);
+    width: fit-content;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease, gap 0.2s ease;
+  }
+
+  .card-link:hover,
+  .card-link:focus-visible {
+    border-color: var(--accent);
+    gap: 12px;
+  }
+
+  /* ---------- ПОДВАЛ ---------- */
+  footer.site {
+    border-top: 1px solid var(--border);
+    padding: 26px 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* ---------- АДАПТИВНОСТЬ ---------- */
+  @media (max-width: 720px) {
+    .grid { grid-template-columns: 1fr; }
+    .hero { padding: 64px 0 48px; }
+  }
+
+  /* Уважаем пользователей, которые отключили анимации в системе */
+  @media (prefers-reduced-motion: reduce) {
+    .card {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+    .hero .cta { transition: none; }
+  }
+
+  /* Видимый фокус для навигации с клавиатуры (важно для доступности) */
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+</style>
+</head>
+<body>
+
+  <header class="site">
+    <div class="wrap nav">
+      <span class="logo">// портфолио разработчика</span>
+      <a class="nav-link" href="#projects">К проектам</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Учебные проекты · HTML / CSS / JS</p>
+      <h1>Пять витрин, пять чеков — все мои интернет-магазины в одном месте.</h1>
+      <p>
+        Я учу веб-разработку с нуля и практикуюсь на реальных задачах:
+        магазины, каталоги и контент-проекты. Ниже — «чеки» с моими работами,
+        каждый ведёт на живую страницу.
+      </p>
+      <a class="cta" href="#projects">Смотреть проекты ↓</a>
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <div class="wrap">
+      <p class="section-title">Список проектов · 05</p>
+
+      <div class="grid">
+
+        <article class="card">
+          <div class="card-top">
+            <span class="card-index">№ 01</span>
+            <span class="card-tag">Цветы</span>
+          </div>
+          <div class="tear"></div>
+          <h3>KrisFlowers</h3>
+          <p>Онлайн-магазин цветов: каталог букетов, карточки товаров и оформление заказа.</p>
+          <a class="card-link" href="https://removeee.github.io/KrisFlowers/" target="_blank" rel="noopener noreferrer">
+            Открыть проект →
+          </a>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="card-index">№ 02</span>
+            <span class="card-tag">Контент</span>
+          </div>
+          <div class="tear"></div>
+          <h3>Wikipedia артистов</h3>
+          <p>Информационный проект в духе Википедии, посвящённый российским артистам.</p>
+          <a class="card-link" href="https://oniiicha.github.io/Wikipedia/" target="_blank" rel="noopener noreferrer">
+            Открыть проект →
+          </a>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="card-index">№ 03</span>
+            <span class="card-tag">Авто</span>
+          </div>
+          <div class="tear"></div>
+          <h3>Auto72</h3>
+          <p>Магазин по продаже автомобилей: каталог машин с фильтрами и карточками.</p>
+          <a class="card-link" href="https://removeee.github.io/auto72/" target="_blank" rel="noopener noreferrer">
+            Открыть проект →
+          </a>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="card-index">№ 04</span>
+            <span class="card-tag">Еда</span>
+          </div>
+          <div class="tear"></div>
+          <h3>Fast Food</h3>
+          <p>Магазин фастфуда с меню, ценами и удобной навигацией по категориям блюд.</p>
+          <a class="card-link" href="https://oniiicha.github.io/fast-food/" target="_blank" rel="noopener noreferrer">
+            Открыть проект →
+          </a>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="card-index">№ 05</span>
+            <span class="card-tag">Еда</span>
+          </div>
+          <div class="tear"></div>
+          <h3>IceCream</h3>
+          <p>Магазин мороженого: витрина вкусов и лёгкое, «сладкое» оформление страницы.</p>
+          <a class="card-link" href="https://oniiicha.github.io/ice-cream/" target="_blank" rel="noopener noreferrer">
+            Открыть проект →
+          </a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="site">
+    <div class="wrap nav">
+      <span>© <span id="year"></span> · портфолио учебных проектов</span>
+      <span>сделано на HTML, CSS и JS</span>
+    </div>
+  </footer>
+
+  <script>
+    // Одна простая задача: подставить текущий год в подвал,
+    // чтобы копирайт не приходилось обновлять руками каждый январь.
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
